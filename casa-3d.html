@@ -40,6 +40,11 @@
   .panel input[type=color]{width:26px;height:20px;border:1px solid #c9c5bc;border-radius:5px;padding:0;background:none;cursor:pointer;flex:none}
   .panel select,.panel .fila button{font:inherit;font-size:12px;border:1px solid #c9c5bc;border-radius:7px;padding:4px 8px;background:#fff} .panel .fila{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px} .panel .fila select{flex:1;min-width:0}
   .panel .fila button:disabled{opacity:.4;cursor:default}
+  .panel .cambio{border-top:1px solid #ece8e1;padding-top:6px;margin-bottom:4px} .panel .fila button#bCambio{background:#b85c38;color:#fff;border-color:#b85c38}
+  .panel p.nota{font-size:11px;color:#8a8178;margin:0 0 8px}
+  .panel .acab p{margin:6px 0 3px;font-weight:600;color:#4a443d} .panel .muestras{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:6px}
+  .panel .muestra{font:inherit;font-size:11px;display:flex;align-items:center;gap:6px;padding:4px 6px;border:1px solid #ddd8cf;border-radius:7px;background:#fff;cursor:pointer;text-align:left}
+  .panel .muestra u{width:16px;height:16px;border-radius:4px;border:1px solid rgba(0,0,0,.2);flex:none} .panel .muestra.sel{border-color:#b85c38;background:#fbeee4}
   @media(max-width:760px){.panel{left:8px;right:8px;width:auto;top:auto;bottom:10px;max-height:44vh} body.conPanel #detalle,body.conPanel #pie{display:none!important}}
   body.cine .panel{display:none!important}
   #revision li{margin:0 0 4px 0}
@@ -215,6 +220,7 @@ PLAN.ajustes = {};
   for (const [i, c] of Object.entries(a.muebles || {})) { const o = PLAN.muebles[+i]; if (!o || o.tipo !== c.tipo_orig) { console.warn('Ajuste ignorado', i, c); continue; }
     for (const k of ['x', 'z', 'rot', 'ancho', 'fondo', 'tipo', 'oculto']) if (c[k] !== undefined && c[k] !== null) o[k] = c[k]; }
   PLAN.nMueblesBase = PLAN.muebles.length; for (const n of a.nuevos || []) PLAN.muebles.push({ ...n }); })();
+PLAN.extrasRender = [{"j": 0, "tipo": "proyector", "x": 6.45, "z": 2.0, "rot": 90}, {"j": 1, "tipo": "pantalla_proy", "x": 3.8, "z": 2.0, "rot": 90}, {"j": 2, "tipo": "cuadro", "x": 6.025, "z": 9.75, "rot": 270}, {"j": 3, "tipo": "modelo", "x": 5.4, "z": 4.05, "rot": 30}, {"j": 4, "tipo": "impresora3d", "x": 10.27, "z": 2.22, "rot": 270}, {"j": 5, "tipo": "hidroponico", "x": 2.72, "z": 12.3, "rot": 90}, {"j": 6, "tipo": "telescopio", "x": 9.6, "z": 0.8, "rot": 200}, {"j": 7, "tipo": "repisas_figuras", "x": 10.555, "z": 2.78, "rot": 270}, {"j": 8, "tipo": "figura", "x": 10.2, "z": 3.3, "rot": 270}, {"j": 9, "tipo": "figura", "x": 10.33, "z": 3.3, "rot": 250}, {"j": 10, "tipo": "modelo", "x": 8.3, "z": 4.675, "rot": 180}, {"j": 11, "tipo": "listones", "x": 2.69, "z": 6.32, "rot": 90}, {"j": 17, "tipo": "repisas_figuras", "x": 9.4, "z": 4.575, "rot": 180}, {"j": 18, "tipo": "cuadro", "x": 10.645, "z": 4.15, "rot": 270}, {"j": 19, "tipo": "cuadro", "x": 7.72, "z": 4.665, "rot": 180}, {"j": 20, "tipo": "tv", "x": 7.92, "z": 1.65, "rot": 15}, {"j": 21, "tipo": "consolas", "x": 7.92, "z": 1.64, "rot": 0}, {"j": 22, "tipo": "adorno", "x": 2.2, "z": 9.72, "rot": 0}, {"j": 23, "tipo": "adorno", "x": 2.3, "z": 10.75, "rot": 0}, {"j": 24, "tipo": "modelo", "x": 2.3, "z": 8.42, "rot": 20}, {"j": 25, "tipo": "modelo", "x": 10.3, "z": 1.3, "rot": 60}, {"j": 26, "tipo": "parlante", "x": 3.92, "z": 1.0, "rot": 90}, {"j": 27, "tipo": "aire", "x": 3.08, "z": 1.67, "rot": 0}, {"j": 28, "tipo": "aire", "x": 6.04, "z": 11.0, "rot": 270}, {"j": 29, "tipo": "condensadora", "x": 6.25, "z": 12.62, "rot": 270}, {"j": 31, "tipo": "listones", "x": 4.75, "z": 3.73, "rot": 180}, {"j": 33, "tipo": "tendedero", "x": 1.25, "z": 11.62, "rot": 90}, {"j": 34, "tipo": "gabinete_alto", "x": 2.025, "z": 11.25, "rot": 180}, {"j": 35, "tipo": "meson_lavado", "x": 1.235, "z": 12.36, "rot": 180}, {"j": 36, "tipo": "listones", "x": 7.32, "z": 2.91, "rot": 90}, {"j": 39, "tipo": "nichos", "x": 5.84, "z": 9.6, "rot": 270}, {"j": 40, "tipo": "panel_piedra", "x": 0.141, "z": 7.34, "rot": 90}, {"j": 41, "tipo": "panel_piedra", "x": 7.199, "z": 5.65, "rot": 270}, {"j": 42, "tipo": "toallero", "x": 1.1, "z": 7.98, "rot": 180}, {"j": 43, "tipo": "listones", "x": 0.14, "z": 3.15, "rot": 90}, {"j": 44, "tipo": "espejo", "x": 4.75, "z": 3.81, "rot": 0}, {"j": 45, "tipo": "espejo", "x": 1.74, "z": 6.58, "rot": 180}, {"j": 47, "tipo": "panel_piedra", "x": 2.569, "z": 7.34, "rot": 270}, {"j": 48, "tipo": "modelo", "x": 2.72, "z": 11.75, "rot": 10}, {"j": 49, "tipo": "consola_cine", "x": 6.925, "z": 1.95, "rot": 270}, {"j": 50, "tipo": "panel_piedra", "x": 0.141, "z": 7.34, "rot": 90}, {"j": 51, "tipo": "panel_piedra", "x": 7.199, "z": 5.65, "rot": 270}, {"j": 52, "tipo": "panel_piedra", "x": 2.569, "z": 7.34, "rot": 270}, {"j": 53, "tipo": "tv", "x": 3.64, "z": 3.15, "rot": 270}, {"j": 54, "tipo": "columna", "x": 0.2, "z": 11.58, "rot": 0}, {"j": 55, "tipo": "repisas_led", "x": 0.42, "z": 12.5, "rot": 180}, {"j": 56, "tipo": "repisas_led", "x": 2.04, "z": 12.5, "rot": 180}, {"j": 57, "tipo": "tv", "x": 2.7, "z": 6.32, "rot": 90}, {"j": 58, "tipo": "asador", "x": 6.14, "z": 11.95, "rot": 270}, {"j": 59, "tipo": "gabinete_bajo", "x": 6.165, "z": 11.93, "rot": 270}, {"j": 60, "tipo": "cubre_cond", "x": 6.165, "z": 12.63, "rot": 270}, {"j": 61, "tipo": "sofa_abatible", "x": 9.2, "z": 4.255, "rot": 180}];
 const ROLES = ['muro','pisoSeco','pisoAlcoba','pisoHumedo','gabinete','meson','tela','tela2','madera','metal','tapete','cortina','acento','acento2'];
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -818,7 +824,10 @@ const PALETAS = {
 const NOMBRES = { sofa: 'Sofá', chaise: 'Chaise', poltrona: 'Poltrona', mesaCentro: 'Mesa de centro', lamparaPie: 'Lámpara de pie', tapete: 'Tapete', planta: 'Planta', butaco: 'Butaco', mesaComedor: 'Comedor', lamparaColgante: 'Lámpara colgante',
   aparador: 'Aparador', zapatero: 'Zapatero', cama: 'Cama', mesaNoche: 'Mesa de noche', caminadora: 'Caminadora', bancoGym: 'Banco de ejercicio', rackMancuernas: 'Mancuernas', pelota: 'Balón', escritorio: 'Escritorio', mesaExterior: 'Mesa de balcón',
   sillaExterior: 'Silla de balcón', closet: 'Clóset', cocina: 'Mueble de cocina', isla: 'Isla', lavamanos: 'Lavamanos', sanitario: 'Sanitario', ducha: 'Ducha', lavadora: 'Lavadora', mesaTV: 'Mueble de TV', estante: 'Estantería', tv: 'Televisor', cuadro: 'Cuadro',
-  reloj: 'Reloj', modelo: 'Decoración', impresora3d: 'Impresora 3D', hidroponico: 'Vivero hidropónico', telescopio: 'Telescopio', repisas_figuras: 'Repisas con figuras', figura: 'Figuras', espejo: 'Espejo', consolas: 'Consolas', adorno: 'Adorno', listones: 'Panel de listones', foseado: 'Cenefa de luz', colgantes: 'Lámparas colgantes', led: 'Luz LED' };
+  reloj: 'Reloj', modelo: 'Decoración', impresora3d: 'Impresora 3D', hidroponico: 'Vivero hidropónico', telescopio: 'Telescopio', repisas_figuras: 'Repisas con figuras', figura: 'Figuras', espejo: 'Espejo', consolas: 'Consolas', adorno: 'Adorno', listones: 'Panel de listones', foseado: 'Cenefa de luz', colgantes: 'Lámparas colgantes', led: 'Luz LED',
+  riel_spots: 'Riel de spots', proyector: 'Videobeam', pantalla_proy: 'Pantalla de proyección', parlante: 'Parlante', zocalo_luz: 'Zócalo de luz', panel_piedra: 'Panel de piedra', toallero: 'Toallero',
+  tendedero: 'Tendedero', gabinete_alto: 'Clóset de aseo', gabinete_bajo: 'Mueble bajo de guardado', meson_lavado: 'Mesón de lavado', columna: 'Columna', repisas_led: 'Repisas con luz', aire: 'Aire acondicionado',
+  nichos: 'Nichos', sofa_abatible: 'Sofá con cama abatible', condensadora: 'Condensadora del aire', cubre_cond: 'Miniclóset de listones', sofa_curvo: 'Sofá curvo', silla_tapizada: 'Silla tapizada' };
 const leerLS = k => { try { return JSON.parse(localStorage.getItem(k + ':' + PLAN.nombre) || '{}'); } catch { return {}; } };
 const guardarLS = (k, v) => { try { localStorage.setItem(k + ':' + PLAN.nombre, JSON.stringify(v)); } catch {} };
 const estado = { paleta: leerLS('paleta'), muebles: leerLS('muebles'), sel: null, caja: null, editar: false, arrastre: null };
@@ -857,10 +866,105 @@ function ponerMueble(m) {
   for (const t of m.partes) { const v = t.p0.clone().sub(m.c0).applyQuaternion(q); t.o.quaternion.copy(t.q0).premultiply(q); t.o.position.set(m.c0.x + m.d.dx + v.x, m.c0.y + v.y, m.c0.z + m.d.dz + v.z); t.o.visible = !m.d.oculto; }
   if (estado.caja && estado.sel === m) cajaDe(m); renderer.shadowMap.needsUpdate = true;
 }
-function aplicarMuebles() { const g = real.actual; if (!g) return; const s = estado.muebles[claveE()] || {};
-  for (const m of g.userData.muebles) { m.d = { dx: 0, dz: 0, rot: 0, oculto: false, ...(s[m.id] || {}) }; ponerMueble(m); } }
-function guardarMuebles() { const g = real.actual; if (!g) return; const s = {};
-  for (const m of g.userData.muebles) if (m.d.dx || m.d.dz || m.d.rot || m.d.oculto) s[m.id] = m.d; estado.muebles[claveE()] = s; guardarLS('muebles', estado.muebles); }
+function aplicarMuebles() { const g = real.actual; if (!g) return; const s = estado.muebles[claveE()] || {}, ms = g.userData.muebles;
+  for (let i = ms.length - 1; i >= 0; i--) if (ms[i].nuevo) { g.remove(ms[i].o); liberar(ms[i].o); ms.splice(i, 1); }   // los cambiados se rehacen desde lo guardado
+  for (const m of ms) { m.d = { dx: 0, dz: 0, rot: 0, oculto: false, ...(s[m.id] || {}) }; ponerMueble(m); }
+  for (const n of s._nuevos || []) agregarNuevo(g, n); }
+function guardarMuebles() { const g = real.actual; if (!g) return; const s = {}, nv = [];
+  for (const m of g.userData.muebles) { if (m.nuevo) { m.nuevo.d = m.d; nv.push(m.nuevo); } else if (m.d.dx || m.d.dz || m.d.rot || m.d.oculto) s[m.id] = m.d; }
+  if (nv.length) s._nuevos = nv; estado.muebles[claveE()] = s; guardarLS('muebles', estado.muebles); }
+
+/* ── Cambiar un mueble por otro del catálogo. Vista sencilla, solo en este navegador: la foto final la saca Blender ── */
+function arco(g, mat, r1, r2, ang, h, y, zc) {               // franja curva entre los radios r1 y r2, abombada hacia −z (sofá curvo)
+  const s = new THREE.Shape(), a0 = Math.PI / 2 - ang / 2, a1 = Math.PI / 2 + ang / 2;
+  s.absarc(0, 0, r2, a0, a1, false); s.absarc(0, 0, r1, a1, a0, true);
+  const geo = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: true, bevelThickness: .015, bevelSize: .015, bevelSegments: 2, curveSegments: 32 }); geo.rotateX(-Math.PI / 2);
+  const m = new THREE.Mesh(geo, mat); m.position.set(0, y, zc); m.castShadow = m.receiveShadow = true; g.add(m); return m;
+}
+function sub(g, f, x, z, rot = 0) { const h = new THREE.Group(); f(h); h.position.set(x, 0, z); h.rotation.y = rad(rot); g.add(h); return h; }
+function sofaCurvo(g) { const R = 1.9, A = 1.35, zc = R - .45;
+  arco(g, M.negro, 1.05, R - .05, A - .04, .08, 0, zc); arco(g, M.tela, 1.0, R, A, .3, .08, zc); arco(g, M.tela2, 1.05, R - .2, A - .05, .14, .38, zc);
+  arco(g, M.tela, R - .2, R, A, .5, .38, zc); }
+function comedorRedondo(g, r = .53) { cil(g, M.madera, r, r, .04, 0, .72, 0, 48); cil(g, M.madera, .05, .07, .66, 0, .06, 0, 16); cil(g, M.madera, .26, .3, .06, 0, 0, 0, 32);
+  for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4; silla(g, Math.sin(a) * (r + .2), Math.cos(a) * (r + .2), a * 180 / Math.PI + 180); }
+  cil(g, M.blanco, .16, .09, .07, 0, .76, 0); }
+function comedorCuadrado(g, L = .9) { caja(g, M.madera, L, .05, L, 0, .7, 0); for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) caja(g, M.madera, .06, .7, .06, a * (L / 2 - .07), 0, b * (L / 2 - .07), .008);
+  silla(g, 0, L / 2 + .15, 180); silla(g, 0, -L / 2 - .15, 0); silla(g, L / 2 + .15, 0, 270); silla(g, -L / 2 - .15, 0, 90); }
+function mesasNido(g) { cil(g, M.madera, .38, .38, .03, -.12, .42, -.05, 40); cil(g, M.negro, .015, .015, .42, -.12, 0, -.05, 8);
+  cil(g, M.blanco, .28, .28, .03, .3, .34, .18, 40); cil(g, M.negro, .015, .015, .34, .3, 0, .18, 8); }
+function sofaCama(g) { caja(g, M.madera, 2.05, 1.15, .42, 0, 0, -.27); caja(g, M.negro, 2.0, .005, .005, 0, .58, -.055, 0);
+  caja(g, M.negro, 1.9, .1, .78, 0, 0, .1); caja(g, M.tela, 1.9, .3, .74, 0, .1, .1); for (const x of [-.62, 0, .62]) caja(g, M.tela2, .6, .13, .6, x, .4, .15);
+  for (const x of [-.62, 0, .62]) caja(g, M.tela2, .58, .42, .14, x, .45, -.18).rotation.x = -.12; }
+const OPCIONES = [                                              // [clave, grupo, nombre, cómo se arma]
+  ['comedor6', 'comedor', 'Comedor rectangular de 6 puestos (1,80 m)', g => MUEBLES.mesaComedor(g, { largo: 1.8, puestos: 6 })],
+  ['comedor4', 'comedor', 'Comedor rectangular de 4 puestos (1,20 m)', g => MUEBLES.mesaComedor(g, { largo: 1.2, puestos: 4 })],
+  ['comedorRedondo', 'comedor', 'Comedor redondo de 4 puestos (Ø 1,05 m)', g => comedorRedondo(g)],
+  ['comedorCuadrado', 'comedor', 'Comedor cuadrado de 4 puestos (0,90 m)', g => comedorCuadrado(g)],
+  ['sofa22', 'sala', 'Sofá recto de 3 puestos (2,20 m)', g => MUEBLES.sofa(g, { ancho: 2.2 })],
+  ['sofa18', 'sala', 'Sofá de 2 puestos (1,80 m)', g => MUEBLES.sofa(g, { ancho: 1.8 })],
+  ['sofaL', 'sala', 'Sofá en L con chaise (2,40 m)', g => { MUEBLES.sofa(g, { ancho: 2.4 }); sub(g, h => MUEBLES.chaise(h, {}), .635, .785); }],
+  ['sofaCurvo', 'sala', 'Sofá curvo (2,40 m)', g => sofaCurvo(g)],
+  ['poltronas', 'sala', 'Dos poltronas con mesa auxiliar', g => { sub(g, h => MUEBLES.poltrona(h), -.5, 0, 15); sub(g, h => MUEBLES.poltrona(h), .5, 0, -15); cil(g, M.madera, .22, .22, .03, 0, .5, -.15, 32); cil(g, M.negro, .012, .012, .5, 0, 0, -.15, 8); }],
+  ['sofaCama', 'sala', 'Sofá con cama abatible (2,05 m)', g => sofaCama(g)],
+  ['mesaCentro', 'centro', 'Mesa de centro rectangular', g => MUEBLES.mesaCentro(g)],
+  ['mesasNido', 'centro', 'Mesas nido redondas', g => mesasNido(g)],
+  ['mesaRedonda', 'centro', 'Mesa de centro redonda (Ø 0,90 m)', g => { cil(g, M.madera, .45, .45, .04, 0, .36, 0, 48); cil(g, M.madera, .3, .32, .36, 0, 0, 0, 40); }],
+  ['cama16', 'cama', 'Cama doble (1,60 m)', g => MUEBLES.cama(g, { ancho: 1.6 })],
+  ['cama14', 'cama', 'Cama semidoble (1,40 m)', g => MUEBLES.cama(g, { ancho: 1.4 })],
+  ['cama10', 'cama', 'Cama sencilla (1,00 m)', g => MUEBLES.cama(g, { ancho: 1.0 })],
+  ['escritorio12', 'escritorio', 'Escritorio (1,20 m)', g => MUEBLES.escritorio(g, { ancho: 1.2 })],
+  ['escritorio16', 'escritorio', 'Escritorio largo (1,60 m)', g => MUEBLES.escritorio(g, { ancho: 1.6 })],
+  ['escritorioGamer', 'escritorio', 'Escritorio gamer con dos monitores (1,60 m)', g => MUEBLES.escritorio(g, { ancho: 1.6, gamer: true })],
+  ['aparador12', 'guardado', 'Aparador (1,20 m)', g => MUEBLES.aparador(g, { ancho: 1.2 })],
+  ['aparador16', 'guardado', 'Aparador largo (1,60 m)', g => MUEBLES.aparador(g, { ancho: 1.6 })],
+  ['mesaTV', 'guardado', 'Mueble de TV (1,60 m)', g => MUEBLES.mesaTV(g, { ancho: 1.6 })],
+  ['estante08', 'guardado', 'Estantería (0,80 m)', g => MUEBLES.estante(g, { ancho: .8 })],
+  ['estante12', 'guardado', 'Estantería ancha (1,20 m)', g => MUEBLES.estante(g, { ancho: 1.2 })],
+  ['lamparaPie', 'luz', 'Lámpara de pie', g => MUEBLES.lamparaPie(g)],
+  ['planta', 'deco', 'Planta grande', g => MUEBLES.planta(g, {})],
+  ['butaco', 'deco', 'Butaco', g => MUEBLES.butaco(g)],
+  ['mesaExterior', 'balcon', 'Mesa de balcón', g => MUEBLES.mesaExterior(g, {})],
+  ['sillaExterior', 'balcon', 'Silla de balcón', g => MUEBLES.sillaExterior(g, {})],
+];
+const OPCION = Object.fromEntries(OPCIONES.map(([k, c, n, f]) => [k, { c, n, f }]));
+const GRUPOS_OPC = { comedor: 'Comedores', sala: 'Sofás y poltronas', centro: 'Mesas de centro', cama: 'Camas', escritorio: 'Escritorios', guardado: 'Muebles de guardado', luz: 'Lámparas', deco: 'Decoración', balcon: 'Balcón' };
+const GRUPO_DE = [[/comedor|silla_tap|mesa_redonda/i, 'comedor'], [/sofa|poltrona|chaise/i, 'sala'], [/mesaCentro|nido/i, 'centro'], [/^cama/i, 'cama'], [/escritorio/i, 'escritorio'],
+  [/aparador|mesaTV|estante|gabinete|zapatero|cubre_cond/i, 'guardado'], [/lampara/i, 'luz'], [/planta|modelo|adorno|butaco|figura/i, 'deco'], [/Exterior/i, 'balcon']];
+const FIJOS = /^(cocina|isla|lavamanos|sanitario|ducha|closet|panel_piedra|listones|riel_spots|zocalo_luz|aire|condensadora|columna|meson_lavado|nichos|foseado|led|proyector|pantalla_proy|tendedero|toallero|espejo|cuadro|tv|lavadora|colgantes|lamparaColgante|repisas_led|repisas_figuras|consolas|tapete)$/;
+const grupoDe = m => m.nuevo ? OPCION[m.tipo]?.c : GRUPO_DE.find(([r]) => r.test(m.tipo))?.[1];
+const nombreDe = m => m.nuevo ? (OPCION[m.tipo]?.n || m.tipo) : (NOMBRES[m.tipo] || m.tipo);
+function agregarNuevo(g, n) {
+  const op = OPCION[n.op]; if (!op) return null;
+  const o = new THREE.Group(); op.f(o); o.position.set(n.x, 0, n.z); o.rotation.y = rad(n.rot || 0); o.name = 'N_' + n.op; g.add(o); o.updateMatrixWorld(true);
+  const m = { o, partes: [{ o, p0: o.position.clone(), q0: o.quaternion.clone() }], id: o.name, tipo: n.op, nuevo: n, d: { dx: 0, dz: 0, rot: 0, oculto: false, ...(n.d || {}) } };
+  m.c0 = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); m.amb = ambienteEn(n.x, n.z)?.nombre || 'Otros';
+  g.userData.muebles.push(m); ponerMueble(m); return m;
+}
+function posDe(m) {                                            // dónde quedó el origen del mueble (centro y giro del plano) con lo que se haya movido
+  let r, o = null;
+  if ((r = /^M_(.+)_(\d+)$/.exec(m.id)) || (r = /^(.+?)__(\d+)$/.exec(m.id))) { const q = PLAN.muebles[+r[2]]; if (q) o = { x: q.x, z: q.z, rot: q.rot || 0 }; }
+  else if ((r = /^X_(.+)_(\d+)$/.exec(m.id))) { const q = (PLAN.extrasRender || []).find(e => e.j === +r[2]); if (q) o = { x: q.x, z: q.z, rot: q.rot || 0 }; }
+  else if (m.nuevo) o = { x: m.nuevo.x, z: m.nuevo.z, rot: m.nuevo.rot || 0 };
+  o ??= { x: m.c0.x, z: m.c0.z, rot: 0 };
+  const a = m.d.rot, vx = o.x - m.c0.x, vz = o.z - m.c0.z;
+  return { x: m.c0.x + m.d.dx + vx * Math.cos(a) + vz * Math.sin(a), z: m.c0.z + m.d.dz - vx * Math.sin(a) + vz * Math.cos(a), rot: o.rot + a * 180 / Math.PI };
+}
+function cambiarMueble(m, op) {
+  const g = real.actual, p = posDe(m), ms = g.userData.muebles, reemplaza = m.nuevo ? m.nuevo.reemplaza : m.id;
+  if (m.nuevo) { g.remove(m.o); liberar(m.o); ms.splice(ms.indexOf(m), 1); } else { m.d.oculto = true; ponerMueble(m); }
+  const n = { op, x: Math.round(p.x * 1000) / 1000, z: Math.round(p.z * 1000) / 1000, rot: Math.round(p.rot), reemplaza };
+  const nm = agregarNuevo(g, n); guardarMuebles(); seleccionar(nm);
+}
+function quitarNuevo(m) {                                      // quita el que se puso y vuelve a mostrar el original
+  const g = real.actual, ms = g.userData.muebles; g.remove(m.o); liberar(m.o); ms.splice(ms.indexOf(m), 1);
+  const o = ms.find(q => q.id === m.nuevo.reemplaza); if (o) { o.d.oculto = false; ponerMueble(o); }
+  guardarMuebles(); seleccionar(o || null);
+}
+function opcionesHTML(m) {
+  const gr = grupoDe(m), mismo = OPCIONES.filter(o => o[1] === gr), otros = OPCIONES.filter(o => o[1] !== gr);
+  const og = (t, l) => l.length ? `<optgroup label="${t}">` + l.map(([k, , n]) => `<option value="${k}"${m.nuevo && m.tipo === k ? ' disabled' : ''}>${n}</option>`).join('') + '</optgroup>' : '';
+  return og('Para este espacio', mismo) + Object.entries(GRUPOS_OPC).filter(([c]) => c !== gr).map(([c, t]) => og(t, otros.filter(o => o[1] === c))).join('');
+}
 function cajaDe(m) {                                           // marco de selección alrededor de todas las partes del mueble
   const b = new THREE.Box3(); for (const t of m.partes) { t.o.updateMatrixWorld(true); b.expandByObject(t.o); }
   if (!estado.caja) { estado.caja = new THREE.Box3Helper(b, 0xb85c38); scene.add(estado.caja); } else estado.caja.box.copy(b);
@@ -871,7 +975,10 @@ function seleccionar(m) {
   if ($('pMuebles').style.display === 'block') pintarMuebles();
 }
 const GRUPOS_PALETA = [['Muros y pisos', ['muro', 'pisoSeco', 'pisoAlcoba', 'pisoHumedo', 'enchape']], ['Muebles y telas', ['madera', 'tela', 'tela2', 'ropa', 'tapete', 'cortina']], ['Acentos', ['acento', 'acento2']], ['Cocina', ['gabinete', 'meson']]];
-estado.abiertos = new Set(['Muros y pisos']);                   // secciones desplegadas: se conservan al repintar
+estado.abiertos = new Set(['Acabados de cocina']);
+const ACABADOS = {                                              // muestras de acabados comunes (colores aproximados)
+  gabinete: [['Blanco mate', '#ecebe6'], ['Greige', '#cfc6b8'], ['Verde salvia', '#9aa58f'], ['Azul petróleo', '#3f5a68'], ['Gris grafito', '#4a4b4d'], ['Negro mate', '#262628'], ['Roble natural', '#b88c5e'], ['Nogal', '#6f4e37']],
+  meson: [['Cuarzo blanco', '#f1efe9'], ['Calacatta', '#e6e2da'], ['Gris concreto', '#9c9a96'], ['Travertino', '#d8c7ac'], ['Gris oscuro', '#55534f'], ['Negro absoluto', '#1f1f21']] };                   // secciones desplegadas: se conservan al repintar
 const alAbrir = p => p.querySelectorAll('details').forEach(d => d.ontoggle = () => d.open ? estado.abiertos.add(d.dataset.g) : estado.abiertos.delete(d.dataset.g));
 function pintarPaleta() {
   const p = $('pPaleta'), g = real.actual, k = claveE(), X = '<button class="cerrar" title="Cerrar">×</button>';
@@ -879,12 +986,16 @@ function pintarPaleta() {
   const cur = estado.paleta[k] || {}, R = g.userData.roles, col = r => cur[r] || '#' + R[r].base.getHexString(), nom = Object.fromEntries(PAPELES);
   p.innerHTML = X + `<b>Paleta · ${E.nombre}</b><p>Cada gama guarda su paleta.</p>
     <div class="fila"><select id="selPaleta"><option value="">Combinaciones listas…</option>${Object.keys(PALETAS).map(n => `<option>${n}</option>`).join('')}</select><button id="bPalReset">Original</button></div>` +
+    (R.gabinete || R.meson ? `<details data-g="Acabados de cocina"${estado.abiertos.has('Acabados de cocina') ? ' open' : ''}><summary>Acabados de cocina</summary><div class="acab">` +
+      Object.entries(ACABADOS).filter(([r]) => R[r]).map(([r, l]) => `<p>${r === 'gabinete' ? 'Gabinetes' : 'Mesón'}</p><div class="muestras">` +
+        l.map(([n, c]) => `<button class="muestra${cur[r] === c ? ' sel' : ''}" data-r="${r}" data-c="${c}"><u style="background:${c}"></u>${n}</button>`).join('') + '</div>').join('') + '</div></details>' : '') +
     GRUPOS_PALETA.map(([t, rs]) => { rs = rs.filter(r => R[r]); if (!rs.length) return '';
       return `<details data-g="${t}"${estado.abiertos.has(t) ? ' open' : ''}><summary>${t}<i>${rs.map(r => `<u style="background:${col(r)}"></u>`).join('')}</i></summary><div class="lista">` +
         rs.map(r => `<label title="${col(r)}"><input type="color" data-r="${r}" value="${col(r)}"><span>${nom[r]}</span>${cur[r] ? '<small>cambiado</small>' : ''}</label>`).join('') + '</div></details>'; }).join('');
   p.querySelector('.cerrar').onclick = () => abrirPanel(''); alAbrir(p);
   p.querySelectorAll('input[type=color]').forEach(i => { i.oninput = () => { (estado.paleta[k] ??= {})[i.dataset.r] = i.value; aplicarPaleta(); guardarLS('paleta', estado.paleta); }; i.onchange = pintarPaleta; });
   $('selPaleta').onchange = ev => { const c = PALETAS[ev.target.value]; if (!c) return; estado.paleta[k] = { ...(estado.paleta[k] || {}), ...Object.fromEntries(Object.entries(c).filter(([r]) => R[r])) }; aplicarPaleta(); guardarLS('paleta', estado.paleta); pintarPaleta(); };
+  p.querySelectorAll('.muestra').forEach(b => b.onclick = () => { (estado.paleta[k] ??= {})[b.dataset.r] = b.dataset.c; aplicarPaleta(); guardarLS('paleta', estado.paleta); pintarPaleta(); });
   $('bPalReset').onclick = () => { delete estado.paleta[k]; aplicarPaleta(); guardarLS('paleta', estado.paleta); pintarPaleta(); };
 }
 function pintarMuebles() {
@@ -892,17 +1003,24 @@ function pintarMuebles() {
   if (!g) { p.innerHTML = X + '<b>Mobiliario</b><p>Active «Interiorismo» y espere a que cargue el modelo.</p>'; p.querySelector('.cerrar').onclick = () => abrirPanel(''); return; }
   const ms = g.userData.muebles, s = estado.sel, por = {}, des = s ? '' : ' disabled'; for (const m of ms) (por[m.amb] ??= []).push(m);
   if (s) estado.abiertos.add('m:' + s.amb);
-  p.innerHTML = X + `<b>Mobiliario · ${E.nombre}</b><p>Desde arriba, toque un mueble y arrástrelo. ${s ? 'Elegido: <b style="display:inline">' + (NOMBRES[s.tipo] || s.tipo) + '</b>' : 'Cada gama guarda su distribución.'}</p>
+  const cambia = s && !FIJOS.test(s.tipo);
+  p.innerHTML = X + `<b>Mobiliario · ${E.nombre}</b><p>Desde arriba, toque un mueble y arrástrelo. ${s ? 'Elegido: <b style="display:inline">' + nombreDe(s) + '</b>' : 'Cada gama guarda su distribución.'}</p>
     <div class="fila"><button data-a="-1"${des}>↺ Girar</button><button data-a="1"${des}>↻ Girar</button><button data-a="o"${des}>${s && s.d.oculto ? 'Mostrar' : 'Ocultar'}</button><button data-a="r"${des}>Devolver</button><button data-a="t">Restablecer todo</button></div>` +
-    Object.entries(por).map(([a, l]) => { const n = l.filter(m => m.d.dx || m.d.dz || m.d.rot || m.d.oculto).length;
+    (cambia ? `<div class="cambio"><b>Cambiar por otro mueble</b><div class="fila"><select id="selCambio">${opcionesHTML(s)}</select><button id="bCambio">Cambiar</button></div>` +
+      (s.nuevo ? '<div class="fila"><button id="bQuitarNuevo">Quitar y volver al original</button></div>' : '') +
+      '<p class="nota">Vista sencilla: muestra el tamaño y la ubicación. Se guarda solo en este navegador; la foto final con este cambio la saca Carlos.</p></div>'
+      : s ? '<p class="nota">Este elemento es fijo de la obra (cocina, baño, luces, clósets): se mueve u oculta, pero no se cambia desde aquí.</p>' : '<p class="nota">Toque un mueble (o su nombre en la lista) para cambiarlo por otro: otra mesa de comedor, otro sofá, otra cama…</p>') +
+    Object.entries(por).map(([a, l]) => { const n = l.filter(m => m.nuevo || m.d.dx || m.d.dz || m.d.rot || m.d.oculto).length;
       return `<details data-g="m:${a}"${estado.abiertos.has('m:' + a) ? ' open' : ''}><summary>${a}<i>${n ? n + ' cambiados · ' : ''}${l.length}</i></summary><div class="lista">` +
-        l.map(m => `<label class="${m === s ? 'sel' : ''}" data-i="${ms.indexOf(m)}"><input type="checkbox" ${m.d.oculto ? '' : 'checked'}><span>${NOMBRES[m.tipo] || m.tipo}</span>${m.d.dx || m.d.dz || m.d.rot ? '<small>movido</small>' : ''}</label>`).join('') + '</div></details>'; }).join('');
+        l.map(m => `<label class="${m === s ? 'sel' : ''}" data-i="${ms.indexOf(m)}"><input type="checkbox" ${m.d.oculto ? '' : 'checked'}><span>${nombreDe(m)}</span>${m.nuevo ? '<small>nuevo</small>' : m.d.dx || m.d.dz || m.d.rot ? '<small>movido</small>' : ''}</label>`).join('') + '</div></details>'; }).join('');
   p.querySelector('.cerrar').onclick = () => abrirPanel(''); alAbrir(p);
   p.querySelectorAll('label').forEach(l => { const m = ms[+l.dataset.i];
     l.querySelector('input').onchange = ev => { m.d.oculto = !ev.target.checked; ponerMueble(m); guardarMuebles(); seleccionar(m); };
     l.querySelector('span').onclick = ev => { ev.preventDefault(); seleccionar(m); }; });
-  p.querySelectorAll('.fila button').forEach(b => b.onclick = () => { const a = b.dataset.a, m = estado.sel;
-    if (a === 't') { for (const q of ms) { q.d = { dx: 0, dz: 0, rot: 0, oculto: false }; ponerMueble(q); } }
+  if ($('bCambio')) $('bCambio').onclick = () => { const v = $('selCambio').value; if (v && estado.sel) cambiarMueble(estado.sel, v); };
+  if ($('bQuitarNuevo')) $('bQuitarNuevo').onclick = () => quitarNuevo(estado.sel);
+  p.querySelectorAll('.fila button[data-a]').forEach(b => b.onclick = () => { const a = b.dataset.a, m = estado.sel;
+    if (a === 't') { estado.muebles[claveE()] = {}; aplicarMuebles(); }
     else if (!m) return; else if (a === 'o') m.d.oculto = !m.d.oculto; else if (a === 'r') m.d = { dx: 0, dz: 0, rot: 0, oculto: false }; else m.d.rot += +a * Math.PI / 4;
     if (m) ponerMueble(m); guardarMuebles(); seleccionar(a === 't' ? null : m); pintarMuebles(); });
 }
