@@ -97,24 +97,24 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
    ══════════════════════════════════════════════════════════════════════════ */
 const PLAN = {
   nombre: 'Apartamento 0603',
-  real: {"alta": "web/apto_alta.glb?v=1798523153", "media": "web/apto_media.glb?v=1798525638", "baja": "web/apto_baja.glb?v=1798528076"},              // modelos con el interiorismo de los renders, por gama (los pone armar.py si existen en web/)
+  real: {"alta": "web/apto_alta.glb?v=1798741422", "media": "web/apto_media.glb?v=1798525638", "baja": "web/apto_baja.glb?v=1798528076"},              // modelos con el interiorismo de los renders, por gama (los pone armar.py si existen en web/)
   alturaMuro: 2.40,          // el DWG no trae altura libre: 2,40 m supuesta (por confirmar)
   espesorMuro: 0.12,
   mostrarPies: false,
   nombres: false,            // la maqueta arranca sin los rótulos de los espacios; se prenden con el botón «Nombres»
   revisar: false,
-  estiloInicial: 'media',
+  estiloInicial: 'alta',
   ambientes: [
     { id:'alcoba1', nombre:'Alcoba principal', tipo:'alcoba',   x:0.08, z:1.61,  ancho:3.57, fondo:3.55, mirador:[2.9,4.6] },
     { id:'vestier', nombre:'Vestier',          tipo:'alcoba',   x:0.08, z:5.16,  ancho:2.55, fondo:1.48 },
     { id:'bano1',   nombre:'Baño principal',   tipo:'humedo', x:0.08, z:6.64,  ancho:2.55, fondo:1.40 },
-    { id:'alcoba2', nombre:'Cuarto de cine',         tipo:'alcoba',   x:3.65, z:0.77,  ancho:3.61, fondo:2.98, mirador:[4.9,3.3] },
-    { id:'alcoba3', nombre:'Estudio', tipo:'alcoba', x:7.26, z:1.58,  ancho:3.46, fondo:3.16, mirador:[8.6,2.6] },
+    { id:'alcoba2', nombre:'Cuarto de TV',         tipo:'alcoba',   x:3.65, z:0.77,  ancho:3.61, fondo:2.98, mirador:[4.9,3.3] },
+    { id:'alcoba3', nombre:'Estudio gamer', tipo:'alcoba', x:7.26, z:1.58,  ancho:3.46, fondo:3.16, mirador:[8.6,2.6] },
     { id:'hall',    nombre:'Hall',             tipo:'seco',   x:3.65, z:3.75,  ancho:3.61, fondo:0.99 },
     { id:'hall2',   nombre:'Hall',             tipo:'seco',   x:3.65, z:4.74,  ancho:2.30, fondo:0.42, etiqueta:false },
     { id:'bano2',   nombre:'Baño social',      tipo:'humedo', x:5.95, z:4.74,  ancho:1.31, fondo:2.74 },
-    { id:'comedor', nombre:'Comedor',          tipo:'seco',   x:2.63, z:5.16,  ancho:3.32, fondo:2.32, mirador:[4.9,6.2] },
-    { id:'sala',    nombre:'Sala',             tipo:'seco',   x:2.63, z:7.48,  ancho:3.47, fondo:4.01, mirador:[3.65,8.9] },
+    { id:'comedor', nombre:'Sala',          tipo:'seco',   x:2.63, z:5.16,  ancho:3.32, fondo:2.32, mirador:[4.9,6.2] },
+    { id:'sala',    nombre:'Comedor',             tipo:'seco',   x:2.63, z:7.48,  ancho:3.47, fondo:4.01, mirador:[3.65,8.9] },
     { id:'cocina',  nombre:'Cocina',           tipo:'humedo', x:0.08, z:8.04,  ancho:2.55, fondo:3.06 },
     { id:'ropas',   nombre:'Zona de ropas',    tipo:'humedo', x:0.08, z:11.10, ancho:2.32, fondo:1.61, mirador:[1.24,11.5] },
     { id:'balconSur',   nombre:'Balcón',        tipo:'humedo', exterior:true, x:2.40, z:11.49, ancho:4.10, fondo:1.52 },
@@ -136,55 +136,43 @@ const PLAN = {
     { tipo:'ventana', pared:'h', en:1.61,  desde:1.125, hasta:2.625 },                             // alcoba principal
     { tipo:'ventana', pared:'h', en:0.77,  desde:4.45, hasta:5.95 },                               // alcoba 2
     { tipo:'ventana', pared:'h', en:1.58,  desde:8.55, hasta:10.05, antepecho:0 },                 // alcoba 3 → balcón (puerta ventana, por confirmar)
-    { tipo:'ventana', pared:'h', en:11.49, desde:3.04, hasta:6.04, antepecho:0 },                  // ventanal sala → balcón
+    { tipo:'ventana', pared:'h', en:11.49, desde:3.04, hasta:6.04, cortina_desde:3.32, antepecho:0 },                  // ventanal sala → balcón
     { tipo:'ventana', pared:'v', en:7.26,  desde:6.52, hasta:7.05, antepecho:1.5, cortina:false }, // baño social
     { tipo:'ventana', pared:'h', en:12.71, desde:0.75, hasta:1.75, antepecho:1.1, cortina:false }, // ropas
   ],
   muebles: [
-    // ── Existente (no entra en el presupuesto): cocina, isla, clósets, baños, lavadora
-    { tipo:'cocina',   x:0.46,  z:9.86,  rot:90,  largo:2.3, nevera:true, lavaplatos:false, altosTecho:true, vitrinas:[0,1,2], grupo:'cocina' },     // altos hasta el cielo: alacena y maletero
-    { tipo:'cocina',   x:1.685, z:8.42,  rot:0,   largo:1.75, estufa:false, lavaplatos:false, altosTecho:true, grupo:'cocina' },
-    { tipo:'isla',     x:2.13,  z:10.25, rot:0,   grupo:'cocina' },
-    { tipo:'closet',   x:0.46,  z:5.9,   rot:90,  ancho:1.2, abierto:true, grupo:'vestier' },              // vestier abierto: madera, luz LED y ropa a la vista
-    { tipo:'closet',   x:2.26,  z:5.9,   rot:270, ancho:1.2, abierto:true, grupo:'vestier' },
-    { tipo:'closet',   x:4.9,   z:3.45,  rot:180, ancho:1.8, grupo:'closet2' },                      // croquis 28/12: vuelve el clóset al cuarto de cine (sale la consola de la crispetera)
-    { tipo:'lavamanos',x:0.385, z:7.0,   rot:90,  grupo:'bano1' },
-    { tipo:'sanitario',x:0.51,  z:7.76,  rot:90,  grupo:'bano1' },
-    { tipo:'ducha',    x:2.10,  z:7.34,  rot:0,   grupo:'bano1' },
-    { tipo:'lavamanos',x:6.97,  z:5.15,  rot:270, grupo:'bano2' },
-    { tipo:'sanitario',x:6.84,  z:6.0,   rot:270, grupo:'bano2' },
-    { tipo:'ducha',    x:6.44,  z:6.96,  rot:0,   ancho:0.85, grupo:'bano2' },
-    { tipo:'lavadora', x:2.03,  z:12.30, rot:180, grupo:'ropas' },                                 // esquina sureste, como en el DWG (0,60 × 0,70), bajo el mesón
-    // ── Sala
-    { tipo:'sofa',       x:5.50,  z:6.30,   rot:270, ancho:2.2, cuadro:[1.5,0.95], cuadro_h:1.62, tema:'abstracto', grupo:'sala' },            // croquis 28/12: la sala pasa al centro, sofá recto contra el muro del baño social mirando al TV
-    { tipo:'mesaCentro', x:4.20,  z:6.30,   rot:0,   nido:true, grupo:'sala' },                       // mesas nido blancas que ya tiene
-    { tipo:'lamparaPie', x:5.50,  z:7.33,  grupo:'sala' },
-    { tipo:'tapete',     x:4.30,  z:6.30,   ancho:2.0, fondo:2.4 },                                  // tapete gris que ya tiene
-    // ── Barra de la cocina
-    { tipo:'butaco',     x:2.95,  z:9.95,   rot:270, grupo:'sala' },                                 // croquis 28/12: dos butacos en la isla
-    { tipo:'butaco',     x:2.95,  z:10.55,  rot:270, grupo:'sala' },
-    // ── Comedor y entrada
-    { tipo:'mesaComedor',     x:4.40, z:10.20, rot:90, largo:1.0, puestos:4, cuadrada:1.0, grupo:'comedor' },  // croquis 28/12: el comedor pasa junto al ventanal del balcón
-    { tipo:'lamparaColgante', x:4.40, z:10.20 },
-    // ── Alcoba principal
-    { tipo:'cama',      x:1.21, z:3.15, rot:90, ancho:1.6, grupo:'cama1' },
-    { tipo:'mesaNoche', x:0.36, z:2.03, rot:90, grupo:'cama1' },
-    { tipo:'mesaNoche', x:0.36, z:4.27, rot:90, grupo:'cama1' },
-    { tipo:'tapete',    x:2.68, z:3.15, ancho:0.8, fondo:1.6 },
-    { tipo:'aparador',  x:3.375, z:2.95, rot:270, ancho:1.2, comoda:true, grupo:'cama1' },                // cómoda de cajones frente a la cama (el ancho real lo da la gama)
-    // ── Alcoba 2 · cuarto de cine (pantalla en el muro oeste, sofá de cuero y consola-barra detrás)
-    { tipo:'sofa',           x:6.81, z:1.9,  rot:270, ancho:2.2, cuero:true, cuadro:false, grupo:'cine' },       // sofá de cuero negro que ya tiene el propietario
-    { tipo:'tapete',         x:5.25, z:1.95, ancho:1.7, fondo:2.0 },   // 29/12: el sofá pasa al muro este, el clóset al muro sur
-    // ── Alcoba 3 · estudio gamer
-    { tipo:'sofa',       x:9.40,  z:4.27, rot:180, ancho:1.5, fondo:0.8, compacto:true, oculto:true, grupo:'alc3' }, // 29/12: lo reemplaza el sofá-cama abatible (render.json) // sofá cama compacto de 1,50 sobre patas: deja paso libre frente al escritorio
-    { tipo:'estante',    x:7.50,  z:2.91, rot:90,  ancho:1.6, fondo:0.3, equipo:true, repisas:true, grupo:'alc3' }, // repisas flotantes para drones, carros RC y cámaras (antes cajoneras)
-    { tipo:'escritorio', x:10.07, z:2.63, rot:270, ancho:1.7, gamer:true, grupo:'alc3' },              // croquis 28/12: escritorio grande de 2,00
-    // ── Balcones
+    // Diseño «identidad + moderno» (31/12/2026): distribución de los días anteriores; cocina, vestier y alcoba de la propuesta del 30/12
+    { tipo:'cocina',   x:0.46,  z:9.56,  rot:90,  largo:2.9, nevera:false, lavaplatos:true, lavaX:0, estufaX:-0.96, lavavajX:0.55, grifo:false, altosTecho:true, grupo:'cocina' },
+    { tipo:'cocina',   x:1.68,  z:8.42,  rot:0,   largo:1.76, nevera:true, neveraAncho:0.92, neveraLado:1, neveraFondo:0.72, estufa:false, lavaplatos:false, altosTecho:true, grupo:'cocina' },
+    { tipo:'isla',     x:2.28,  z:10.40, rot:0,   ancho:0.75, fondo:1.25, vuelo:0.25, poceta:false, grupo:'cocina' },
+    { tipo:'butaco',   x:2.95,  z:10.06, rot:270, modelo:'butaco_greta', grupo:'sala' },
+    { tipo:'butaco',   x:2.95,  z:10.68, rot:270, modelo:'butaco_greta', grupo:'sala' },
+    { tipo:'closet',   x:0.43,  z:5.90,  rot:90,  ancho:1.0, modelo:'pax_techo', grupo:'vestier' },
+    { tipo:'closet',   x:2.28,  z:5.90,  rot:270, ancho:1.0, modelo:'pax_techo', grupo:'vestier' },
+    { tipo:'closet',   x:4.62,  z:3.39,  rot:180, ancho:1.5, modelo:'closet_corredizo', grupo:'closet2' },
+    { tipo:'lavamanos',x:1.475, z:7.70,  rot:180, modelo:'lavamanos_roble', atras:-0.28, tapa:0.60, grupo:'bano1' },
+    { tipo:'sanitario',x:0.79,  z:7.70,  rot:180, modelo:'wc_suspendido', atras:-0.28, cajon:0.76, repisa:'trento', grupo:'bano1' },
+    { tipo:'ducha',    x:2.57,  z:7.34,  rot:270, modelo:'ducha_columna', ancho_:1.28, fondo_:0.79, nicho:1, abre:-1, col_dx:-0.06, muro_mat:'calacatta60', grupo:'bano1' },
+    { tipo:'lavamanos',x:6.97,  z:5.35,  rot:270, modelo:'lavamanos_piedra_roble', atras:-0.23, grupo:'bano2' },
+    { tipo:'sanitario',x:6.97,  z:6.24,  rot:270, modelo:'wc_suspendido', atras:-0.23, cajon:0.76, repisa:'trento', grupo:'bano2' },
+    { tipo:'ducha',    x:6.605, z:7.42,  rot:180, modelo:'ducha_columna', ancho_:1.19, fondo_:0.79, nicho:0, abre:1, puerta:0.56, col_dx:0.245, desague:[0.245,0.60], grupo:'bano2' },
+    { tipo:'lavadora', x:2.03,  z:12.30, rot:180, grupo:'ropas' },
+    { tipo:'sofa',       x:5.42,  z:6.30, rot:270, ancho:2.2, modelo:'sofa_modular', cuadro:false, grupo:'sala' },
+    { tipo:'mesaCentro', x:4.25,  z:6.50, rot:90,  nido:true, grupo:'sala' },
+    { tipo:'lamparaPie', x:2.88,  z:7.36, rot:90,  modelo:'lampara_linea', grupo:'sala' },
+    { tipo:'tapete',     x:4.22,  z:6.30, ancho:1.7, fondo:2.3, modelo:'tapete_foto', foto:'tapete_T65106.jpg' },
+    { tipo:'mesaComedor',     x:5.06, z:9.95, rot:90, largo:1.0, puestos:4, cuadrada:1.0, sinSilla:[0,1,2,3], grupo:'comedor' },
+    { tipo:'lamparaColgante', x:5.06, z:9.95, modelo:'lampara_namur' },
+    { tipo:'cama',      x:1.55, z:3.15, rot:90, ancho:1.6, modelo:'cama_flotante', grupo:'cama1' },
+    { tipo:'mesaNoche', x:0.65, z:1.94, rot:90, modelo:'noche_flotante', lado:1, grupo:'cama1' },
+    { tipo:'mesaNoche', x:0.65, z:4.36, rot:90, modelo:'noche_flotante', lado:-1, grupo:'cama1' },
+    { tipo:'tapete',    x:2.20, z:3.15, ancho:1.6, fondo:2.35, modelo:'tapete_foto', foto:'tapete_T84393.jpg' },
+    { tipo:'sofa',      x:6.72, z:1.86, rot:270, ancho:1.90, modelo:'sofa_modular', cuadro:false, grupo:'cine' },
+    { tipo:'sofa',       x:9.15,  z:4.18, rot:180, ancho:1.42, fondo:1.0, compacto:true, modelo:'lycksele_gris', grupo:'alc3' },
+    { tipo:'estante',    x:7.355, z:2.25, rot:90,  ancho:1.12, fondo:0.3, modelo:'repisas_equipo_roble', grupo:'alc3' },
+    { tipo:'escritorio', x:10.34, z:2.62, rot:270, ancho:1.2, modelo:'escritorio_electrico', grupo:'alc3' },
     { tipo:'mesaExterior',  x:4.32, z:12.4, grupo:'balcon' },
-    { tipo:'sillaExterior', x:3.65, z:12.4, rot:90,  grupo:'balcon' },
-    { tipo:'sillaExterior', x:5.0,  z:12.4, rot:270, grupo:'balcon' },
-    { tipo:'planta',        x:2.8,  z:12.6, oculto:true, grupo:'balcon' },  // 29/12: ahí vuelve la torre hidropónica
-    { tipo:'caminadora',    x:8.25, z:0.85, rot:90,   existente:true, grupo:'balconN' },          // la caminadora pasa al balcón trasero
+    { tipo:'caminadora',    x:8.25, z:0.85, rot:90,   existente:true, grupo:'balconN' },
     { tipo:'sillaExterior', x:10.15,z:0.75, rot:180, grupo:'balconN' },
   ],
   recorrido: [[3.65,7.95], 'sala', 'cocina', 'ropas', 'cocina', [3.65,7.95], 'comedor', 'alcoba1', 'vestier', 'bano1', 'alcoba2', 'alcoba3'],
@@ -200,15 +188,15 @@ const PLAN = {
 // Cocina y lavamanos son los que trae el apartamento; pisos, enchapes y pintura cambian con la gama (Homecenter).
 const BASE = { gabinete:'#e6e3dc', meson:{color:'#34353a',roughness:.4}, sol:'#fff0d9' };
 const ESTILOS = {
-  alta: { ...BASE, nombre:'Gama alta', redondeo:0.05,
-    muro:'#d4cbbf', pisoSeco:{color:'#f3f1ec',tex:'marmol',roughness:.22}, pisoAlcoba:{color:'#d9c2a0',tex:'madera',roughness:.6}, pisoHumedo:{color:'#a9a8a4',tex:'baldosa',roughness:.5}, nota:"Costo directo $ 148.639.263", detalle:[["Preliminares y aseo", "$ 309.937"], ["Obra blanca", "$ 29.156.955"], ["Carpintería", "$ 1.699.500"], ["Cocina", "$ 10.882.690"], ["Aparatos sanitarios y grifería", "$ 11.779.570"], ["Red hidráulica", "$ 3.192.020"], ["Red sanitaria y ventilación", "$ 2.885.492"], ["Gas", "$ 68.244"], ["Instalaciones eléctricas", "$ 15.774.196"], ["Iluminación", "$ 7.796.494"], ["Voz, datos y domótica", "$ 10.501.765"], ["Mobiliario (jamar, tugó e ikea)", "$ 31.834.190"], ["Electrodomésticos, videobeam y aires", "$ 21.566.100"], ["Decoración", "$ 649.610"], ["Por definir (no suma hasta poner cantidad y precio)", "$ 542.500"], ["Costo directo", "$ 148.639.263"]],
+  alta: { ...BASE, nombre:'Diseño aprobado', redondeo:0.05,
+    muro:'#e0d6c4', pisoSeco:{color:'#e2d6c3',tex:'marmol',roughness:.3}, pisoAlcoba:{color:'#cfbfa6',tex:'marmol',roughness:.4}, pisoHumedo:{color:'#a9a8a4',tex:'baldosa',roughness:.5}, nota:"En tiendas $ 58.242.712, sin lo que va a medida", detalle:[["Piso, muros y luz", "$ 9.370.112"], ["Cocina", "$ 13.176.232"], ["Comedor", "$ 1.893.876"], ["Sala", "$ 3.209.550"], ["Baño principal", "$ 5.753.296"], ["Baño social", "$ 5.436.328"], ["Vestier", "$ 2.809.880"], ["Habitación principal", "$ 2.504.540"], ["Cuarto de televisión", "$ 5.933.450"], ["Estudio y cuarto gamer", "$ 3.470.652"], ["Entrada y hall", "$ 599.990"], ["Zona de ropas", "$ 2.359.800"], ["Balcón", "$ 1.725.006"], ["En tiendas, sin lo que va a medida", "$ 58.242.712"]],
     tela:'#cfc8ba', tela2:'#ece6da', madera:'#6b4a33', metal:{color:'#b08d57',metalness:.9,roughness:.3},
     tapete:'#b9a27c', cortina:'#e9e2d3', acento:'#7a8c6a', acento2:'#33424f', lampara:'#ffc98a' },
-  media: { ...BASE, nombre:'Gama media', redondeo:0.03,
-    muro:'#d6cec3', pisoSeco:{color:'#bdbbb6',tex:'baldosa',roughness:.5}, pisoAlcoba:{color:'#a9815a',tex:'madera',roughness:.7}, pisoHumedo:{color:'#d2d2cf',tex:'baldosa',roughness:.6}, nota:"Costo directo $ 90.753.096", detalle:[["Preliminares y aseo", "$ 309.937"], ["Obra blanca", "$ 24.348.934"], ["Carpintería", "$ 1.699.500"], ["Cocina", "$ 3.035.790"], ["Aparatos sanitarios y grifería", "$ 5.454.570"], ["Red hidráulica", "$ 3.034.106"], ["Red sanitaria y ventilación", "$ 2.788.314"], ["Gas", "$ 68.244"], ["Instalaciones eléctricas", "$ 14.123.635"], ["Iluminación", "$ 2.185.626"], ["Voz, datos y domótica", "$ 4.976.400"], ["Mobiliario (jamar, tugó e ikea)", "$ 18.273.940"], ["Electrodomésticos, videobeam y aires", "$ 9.484.100"], ["Decoración", "$ 115.800"], ["Por definir (no suma hasta poner cantidad y precio)", "$ 854.200"], ["Costo directo", "$ 90.753.096"]],
+  media: { ...BASE, nombre:'Gama media (anterior)', redondeo:0.03,
+    muro:'#d6cec3', pisoSeco:{color:'#bdbbb6',tex:'baldosa',roughness:.5}, pisoAlcoba:{color:'#c8baa4',tex:'baldosa',roughness:.5}, pisoHumedo:{color:'#d2d2cf',tex:'baldosa',roughness:.6}, nota:"Costo directo $ 90.753.096", detalle:[["Preliminares y aseo", "$ 309.937"], ["Obra blanca", "$ 24.348.934"], ["Carpintería", "$ 1.699.500"], ["Cocina", "$ 3.035.790"], ["Aparatos sanitarios y grifería", "$ 5.454.570"], ["Red hidráulica", "$ 3.034.106"], ["Red sanitaria y ventilación", "$ 2.788.314"], ["Gas", "$ 68.244"], ["Instalaciones eléctricas", "$ 14.123.635"], ["Iluminación", "$ 2.185.626"], ["Voz, datos y domótica", "$ 4.976.400"], ["Mobiliario (jamar, tugó e ikea)", "$ 18.273.940"], ["Electrodomésticos, videobeam y aires", "$ 9.484.100"], ["Decoración", "$ 115.800"], ["Por definir (no suma hasta poner cantidad y precio)", "$ 854.200"], ["Costo directo", "$ 90.753.096"]],
     tela:'#9aa79a', tela2:'#eae6dc', madera:'#c9a678', metal:{color:'#2e2e2e',metalness:.6,roughness:.45},
     tapete:'#d9d2c4', cortina:'#f0ece2', acento:'#c9804f', acento2:'#6f8f8a', lampara:'#ffcf96' },
-  baja: { ...BASE, nombre:'Gama baja', redondeo:0.01,
+  baja: { ...BASE, nombre:'Gama baja (anterior)', redondeo:0.01,
     muro:'#d8d1c7', pisoSeco:{color:'#dcd9d3',tex:'baldosa',roughness:.45}, pisoAlcoba:{color:'#dcd9d3',tex:'baldosa',roughness:.45}, pisoHumedo:{color:'#e4e1da',tex:'baldosa',roughness:.5}, nota:"Costo directo $ 67.281.429", detalle:[["Preliminares y aseo", "$ 309.937"], ["Obra blanca", "$ 20.339.019"], ["Carpintería", "$ 1.699.500"], ["Cocina", "$ 1.664.349"], ["Aparatos sanitarios y grifería", "$ 3.966.570"], ["Red hidráulica", "$ 2.955.149"], ["Red sanitaria y ventilación", "$ 2.691.136"], ["Gas", "$ 68.244"], ["Instalaciones eléctricas", "$ 13.523.209"], ["Iluminación", "$ 1.444.926"], ["Voz, datos y domótica", "$ 2.725.540"], ["Mobiliario (jamar, tugó e ikea)", "$ 8.421.450"], ["Electrodomésticos, videobeam y aires", "$ 7.131.100"], ["Decoración", "$ 341.300"], ["Por definir (no suma hasta poner cantidad y precio)", "$ 0"], ["Costo directo", "$ 67.281.429"]],
     tela:'#5b5e64', tela2:'#dfe1e3', madera:'#efede7', metal:{color:'#1f1f21',metalness:.5,roughness:.5},
     tapete:'#c9ccd0', cortina:'#f4f4f1', acento:'#e0b84c', acento2:'#4f7fa8', lampara:'#ffd9a8' },
@@ -220,7 +208,9 @@ PLAN.ajustes = {};
   for (const [i, c] of Object.entries(a.muebles || {})) { const o = PLAN.muebles[+i]; if (!o || o.tipo !== c.tipo_orig) { console.warn('Ajuste ignorado', i, c); continue; }
     for (const k of ['x', 'z', 'rot', 'ancho', 'fondo', 'tipo', 'oculto']) if (c[k] !== undefined && c[k] !== null) o[k] = c[k]; }
   PLAN.nMueblesBase = PLAN.muebles.length; for (const n of a.nuevos || []) PLAN.muebles.push({ ...n }); })();
-PLAN.extrasRender = [{"j": 0, "tipo": "proyector", "x": 6.45, "z": 2.0, "rot": 90}, {"j": 1, "tipo": "pantalla_proy", "x": 3.8, "z": 2.0, "rot": 90}, {"j": 2, "tipo": "cuadro", "x": 6.025, "z": 9.75, "rot": 270}, {"j": 3, "tipo": "modelo", "x": 5.4, "z": 4.05, "rot": 30}, {"j": 4, "tipo": "impresora3d", "x": 10.27, "z": 2.22, "rot": 270}, {"j": 5, "tipo": "hidroponico", "x": 2.72, "z": 12.3, "rot": 90}, {"j": 6, "tipo": "telescopio", "x": 9.6, "z": 0.8, "rot": 200}, {"j": 7, "tipo": "repisas_figuras", "x": 10.555, "z": 2.78, "rot": 270}, {"j": 8, "tipo": "figura", "x": 10.2, "z": 3.3, "rot": 270}, {"j": 9, "tipo": "figura", "x": 10.33, "z": 3.3, "rot": 250}, {"j": 10, "tipo": "modelo", "x": 8.3, "z": 4.675, "rot": 180}, {"j": 11, "tipo": "listones", "x": 2.69, "z": 6.32, "rot": 90}, {"j": 17, "tipo": "repisas_figuras", "x": 9.4, "z": 4.575, "rot": 180}, {"j": 18, "tipo": "cuadro", "x": 10.645, "z": 4.15, "rot": 270}, {"j": 19, "tipo": "cuadro", "x": 7.72, "z": 4.665, "rot": 180}, {"j": 20, "tipo": "tv", "x": 7.92, "z": 1.65, "rot": 15}, {"j": 21, "tipo": "consolas", "x": 7.92, "z": 1.64, "rot": 0}, {"j": 22, "tipo": "adorno", "x": 2.2, "z": 9.72, "rot": 0}, {"j": 23, "tipo": "adorno", "x": 2.3, "z": 10.75, "rot": 0}, {"j": 24, "tipo": "modelo", "x": 2.3, "z": 8.42, "rot": 20}, {"j": 25, "tipo": "modelo", "x": 10.3, "z": 1.3, "rot": 60}, {"j": 26, "tipo": "parlante", "x": 3.92, "z": 1.0, "rot": 90}, {"j": 27, "tipo": "aire", "x": 3.08, "z": 1.67, "rot": 0}, {"j": 28, "tipo": "aire", "x": 6.04, "z": 11.0, "rot": 270}, {"j": 29, "tipo": "condensadora", "x": 6.25, "z": 12.62, "rot": 270}, {"j": 31, "tipo": "listones", "x": 4.75, "z": 3.73, "rot": 180}, {"j": 33, "tipo": "tendedero", "x": 1.25, "z": 11.62, "rot": 90}, {"j": 34, "tipo": "gabinete_alto", "x": 2.025, "z": 11.25, "rot": 180}, {"j": 35, "tipo": "meson_lavado", "x": 1.235, "z": 12.36, "rot": 180}, {"j": 36, "tipo": "listones", "x": 7.32, "z": 2.91, "rot": 90}, {"j": 39, "tipo": "nichos", "x": 5.84, "z": 9.6, "rot": 270}, {"j": 40, "tipo": "panel_piedra", "x": 0.141, "z": 7.34, "rot": 90}, {"j": 41, "tipo": "panel_piedra", "x": 7.199, "z": 5.65, "rot": 270}, {"j": 42, "tipo": "toallero", "x": 1.1, "z": 7.98, "rot": 180}, {"j": 43, "tipo": "listones", "x": 0.14, "z": 3.15, "rot": 90}, {"j": 44, "tipo": "espejo", "x": 4.75, "z": 3.81, "rot": 0}, {"j": 45, "tipo": "espejo", "x": 1.74, "z": 6.58, "rot": 180}, {"j": 47, "tipo": "panel_piedra", "x": 2.569, "z": 7.34, "rot": 270}, {"j": 48, "tipo": "modelo", "x": 2.72, "z": 11.75, "rot": 10}, {"j": 49, "tipo": "consola_cine", "x": 6.925, "z": 1.95, "rot": 270}, {"j": 50, "tipo": "panel_piedra", "x": 0.141, "z": 7.34, "rot": 90}, {"j": 51, "tipo": "panel_piedra", "x": 7.199, "z": 5.65, "rot": 270}, {"j": 52, "tipo": "panel_piedra", "x": 2.569, "z": 7.34, "rot": 270}, {"j": 53, "tipo": "tv", "x": 3.64, "z": 3.15, "rot": 270}, {"j": 54, "tipo": "columna", "x": 0.2, "z": 11.58, "rot": 0}, {"j": 55, "tipo": "repisas_led", "x": 0.42, "z": 12.5, "rot": 180}, {"j": 56, "tipo": "repisas_led", "x": 2.04, "z": 12.5, "rot": 180}, {"j": 57, "tipo": "tv", "x": 2.7, "z": 6.32, "rot": 90}, {"j": 58, "tipo": "asador", "x": 6.14, "z": 11.95, "rot": 270}, {"j": 59, "tipo": "gabinete_bajo", "x": 6.165, "z": 11.93, "rot": 270}, {"j": 60, "tipo": "cubre_cond", "x": 6.165, "z": 12.63, "rot": 270}, {"j": 61, "tipo": "sofa_abatible", "x": 9.2, "z": 4.255, "rot": 180}];
+
+PLAN.version = 'identidad2'; PLAN.gamaNueva = 'alta';
+PLAN.extrasRender = [{"j": 0, "tipo": "proyector", "x": 6.45, "z": 2.0, "rot": 90}, {"j": 1, "tipo": "pantalla_proy", "x": 3.8, "z": 2.0, "rot": 90}, {"j": 2, "tipo": "cuadro", "x": 6.025, "z": 9.75, "rot": 270}, {"j": 3, "tipo": "modelo", "x": 5.4, "z": 4.05, "rot": 30}, {"j": 4, "tipo": "impresora3d", "x": 10.41, "z": 3.75, "rot": 270}, {"j": 5, "tipo": "hidroponico", "x": 2.72, "z": 12.3, "rot": 90}, {"j": 6, "tipo": "telescopio", "x": 9.6, "z": 0.8, "rot": 200}, {"j": 7, "tipo": "repisas_figuras", "x": 10.555, "z": 2.78, "rot": 270}, {"j": 8, "tipo": "figura", "x": 10.2, "z": 3.3, "rot": 270}, {"j": 9, "tipo": "figura", "x": 10.33, "z": 3.3, "rot": 250}, {"j": 10, "tipo": "modelo", "x": 8.3, "z": 4.675, "rot": 180}, {"j": 11, "tipo": "listones", "x": 2.69, "z": 6.32, "rot": 90}, {"j": 17, "tipo": "repisas_figuras", "x": 9.4, "z": 4.575, "rot": 180}, {"j": 18, "tipo": "cuadro", "x": 8.88, "z": 4.665, "rot": 180}, {"j": 19, "tipo": "cuadro", "x": 9.46, "z": 4.665, "rot": 180}, {"j": 20, "tipo": "tv", "x": 7.92, "z": 1.65, "rot": 15}, {"j": 21, "tipo": "consolas", "x": 7.92, "z": 1.64, "rot": 0}, {"j": 22, "tipo": "adorno", "x": 2.15, "z": 9.98, "rot": 0}, {"j": 23, "tipo": "adorno", "x": 2.2, "z": 10.8, "rot": 0}, {"j": 24, "tipo": "modelo", "x": 1.22, "z": 8.34, "rot": 20}, {"j": 25, "tipo": "modelo", "x": 10.3, "z": 1.3, "rot": 60}, {"j": 26, "tipo": "parlante", "x": 3.92, "z": 1.0, "rot": 90}, {"j": 27, "tipo": "aire", "x": 3.08, "z": 1.67, "rot": 0}, {"j": 28, "tipo": "aire", "x": 6.04, "z": 11.0, "rot": 270}, {"j": 29, "tipo": "condensadora", "x": 6.25, "z": 12.62, "rot": 270}, {"j": 31, "tipo": "listones", "x": 4.75, "z": 3.73, "rot": 180}, {"j": 33, "tipo": "tendedero", "x": 1.25, "z": 11.62, "rot": 90}, {"j": 34, "tipo": "gabinete_alto", "x": 2.025, "z": 11.25, "rot": 180}, {"j": 35, "tipo": "meson_lavado", "x": 1.235, "z": 12.36, "rot": 180}, {"j": 36, "tipo": "listones", "x": 7.32, "z": 2.91, "rot": 90}, {"j": 39, "tipo": "nichos", "x": 5.79, "z": 9.95, "rot": 270}, {"j": 40, "tipo": "panel_piedra", "x": 0.141, "z": 7.34, "rot": 90}, {"j": 41, "tipo": "panel_piedra", "x": 7.199, "z": 5.65, "rot": 270}, {"j": 42, "tipo": "toallero", "x": 1.1, "z": 7.98, "rot": 180}, {"j": 43, "tipo": "listones", "x": 0.14, "z": 3.15, "rot": 90}, {"j": 44, "tipo": "espejo", "x": 4.75, "z": 3.81, "rot": 0}, {"j": 45, "tipo": "espejo", "x": 1.74, "z": 6.58, "rot": 180}, {"j": 47, "tipo": "panel_piedra", "x": 2.569, "z": 7.34, "rot": 270}, {"j": 48, "tipo": "modelo", "x": 2.72, "z": 11.75, "rot": 10}, {"j": 49, "tipo": "consola_cine", "x": 6.925, "z": 1.95, "rot": 270}, {"j": 50, "tipo": "panel_piedra", "x": 0.141, "z": 7.34, "rot": 90}, {"j": 51, "tipo": "panel_piedra", "x": 7.199, "z": 5.65, "rot": 270}, {"j": 52, "tipo": "panel_piedra", "x": 2.569, "z": 7.34, "rot": 270}, {"j": 53, "tipo": "tv", "x": 3.64, "z": 3.15, "rot": 270}, {"j": 54, "tipo": "columna", "x": 0.2, "z": 11.58, "rot": 0}, {"j": 55, "tipo": "repisas_led", "x": 0.42, "z": 12.5, "rot": 180}, {"j": 56, "tipo": "repisas_led", "x": 2.04, "z": 12.5, "rot": 180}, {"j": 57, "tipo": "tv", "x": 2.7, "z": 6.32, "rot": 90}, {"j": 58, "tipo": "asador", "x": 6.14, "z": 11.95, "rot": 270}, {"j": 59, "tipo": "gabinete_bajo", "x": 6.165, "z": 11.93, "rot": 270}, {"j": 60, "tipo": "cubre_cond", "x": 6.165, "z": 12.63, "rot": 270}, {"j": 61, "tipo": "sofa_abatible", "x": 9.2, "z": 4.255, "rot": 180}, {"j": 62, "tipo": "tv", "x": 3.7, "z": 2.0, "rot": 90}, {"j": 63, "tipo": "panel_piedra", "x": 2.69, "z": 6.32, "rot": 90}, {"j": 64, "tipo": "tv", "x": 2.7, "z": 6.32, "rot": 90}, {"j": 65, "tipo": "cuadro", "x": 2.715, "z": 6.32, "rot": 90}, {"j": 67, "tipo": "manija", "x": 6.035, "z": 7.7, "rot": 270}, {"j": 68, "tipo": "toallero_cromo", "x": 0.41, "z": 7.12, "rot": 90}, {"j": 69, "tipo": "toallero_cromo", "x": 6.01, "z": 6.34, "rot": 90}, {"j": 70, "tipo": "mueble_impresora", "x": 10.41, "z": 3.75, "rot": 270}, {"j": 71, "tipo": "columna", "x": 0.255, "z": 3.385, "rot": 0}, {"j": 72, "tipo": "columna", "x": 0.255, "z": 7.34, "rot": 0}, {"j": 73, "tipo": "columna", "x": 6.97, "z": 7.295, "rot": 0}, {"j": 74, "tipo": "columna", "x": 6.95, "z": 3.32, "rot": 0}, {"j": 75, "tipo": "columna", "x": 7.44, "z": 3.06, "rot": 0}, {"j": 76, "tipo": "columna", "x": 2.85, "z": 11.28, "rot": 0}, {"j": 77, "tipo": "puff_yute", "x": 5.88, "z": 1.5, "rot": 0}, {"j": 78, "tipo": "listones_luz", "x": 2.691, "z": 6.25, "rot": 90}, {"j": 79, "tipo": "consola_flotante", "x": 2.725, "z": 6.25, "rot": 90}, {"j": 80, "tipo": "muro_pintado", "x": 5.889, "z": 6.32, "rot": 270}, {"j": 81, "tipo": "nichos", "x": 5.79, "z": 9.95, "rot": 270}, {"j": 82, "tipo": "silla_avner", "x": 4.38, "z": 9.95, "rot": 90}, {"j": 83, "tipo": "silla_avner", "x": 5.06, "z": 9.25, "rot": 0}, {"j": 84, "tipo": "silla_avner", "x": 5.06, "z": 10.65, "rot": 180}, {"j": 85, "tipo": "colgante_barra", "x": 2.28, "z": 10.4, "rot": 90}, {"j": 86, "tipo": "linea_techo", "x": 0, "z": 0, "rot": 0}, {"j": 87, "tipo": "muro_pintado", "x": 4.75, "z": 3.811, "rot": 0}, {"j": 88, "tipo": "espejo_led", "x": 4.62, "z": 3.832, "rot": 0}, {"j": 89, "tipo": "consola_flotante", "x": 4.75, "z": 3.832, "rot": 0}, {"j": 90, "tipo": "linea_techo", "x": 0, "z": 0, "rot": 0}, {"j": 91, "tipo": "espejo_led", "x": 1.27, "z": 7.98, "rot": 180}, {"j": 92, "tipo": "muro_mat", "x": 7.2, "z": 5.625, "rot": 270}, {"j": 93, "tipo": "espejo_led", "x": 7.187, "z": 5.35, "rot": 270}, {"j": 94, "tipo": "linea_techo", "x": 0, "z": 0, "rot": 0}, {"j": 95, "tipo": "linea_techo", "x": 0, "z": 0, "rot": 0}, {"j": 96, "tipo": "listones_luz", "x": 1.775, "z": 6.58, "rot": 180}, {"j": 97, "tipo": "linea_techo", "x": 0, "z": 0, "rot": 0}, {"j": 98, "tipo": "espejo_led", "x": 2.4, "z": 5.1, "rot": 180}, {"j": 99, "tipo": "listones_luz", "x": 0.41, "z": 1.96, "rot": 90}, {"j": 100, "tipo": "listones_luz", "x": 0.41, "z": 4.575, "rot": 90}, {"j": 101, "tipo": "paneles_lisos", "x": 0.41, "z": 3.155, "rot": 90}, {"j": 102, "tipo": "listones_luz", "x": 3.71, "z": 1.96, "rot": 90}, {"j": 103, "tipo": "tv_pared", "x": 3.742, "z": 1.96, "rot": 90}, {"j": 104, "tipo": "consola_flotante", "x": 3.742, "z": 1.96, "rot": 90}, {"j": 105, "tipo": "listones_luz", "x": 7.321, "z": 2.25, "rot": 90}, {"j": 106, "tipo": "linea_ambiente", "x": 0, "z": 0, "rot": 0}, {"j": 107, "tipo": "linea_ambiente", "x": 0, "z": 0, "rot": 0}, {"j": 108, "tipo": "gabinetes_altos", "x": 0.44, "z": 12.65, "rot": 180}, {"j": 109, "tipo": "gabinetes_altos", "x": 2.03, "z": 12.65, "rot": 180}];
 const ROLES = ['muro','pisoSeco','pisoAlcoba','pisoHumedo','gabinete','meson','tela','tela2','madera','metal','tapete','cortina','acento','acento2'];
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -520,13 +510,14 @@ const MUEBLES = {
     cil(g, M.blanco, .17, .09, .07, 0, .75, 0);                 // frutero
     [[0, 0, M.fruta1], [.07, .03, M.fruta2], [-.06, .05, M.fruta3], [-.03, -.07, M.fruta1], [.06, -.06, M.fruta3]].forEach(([a, b, m]) => bola(g, m, .042, a, .84, b));
     return { ancho: n >= 6 ? L + .75 : L, fondo: 1.65, alto: .9 }; },
-  cocina(g, o) { const L = o.largo ?? 3.0, altos = o.altos !== false, nev = o.nevera !== false, lb = L - (nev ? .7 : 0), xb = nev ? .35 : 0; // nevera al extremo −x
-    if (nev) caja(g, M.electro, .7, 1.8, .62, -L / 2 + .35, 0, 0, .02);
+  cocina(g, o) { const L = o.largo ?? 3.0, altos = o.altos !== false, nev = o.nevera !== false, nw = o.neveraAncho ?? .7, lb = L - (nev ? nw : 0), ns = o.neveraLado ?? -1, nf = o.neveraFondo ?? .62, xb = nev ? -ns * nw / 2 : 0,   // nevera en el extremo −x (neveraLado: 1 = extremo +x); neveraAncho .9 = grande de dos puertas; neveraFondo = fondo real
+      xe = o.estufaX ?? xb - lb / 4, xl = o.lavaX ?? xb + lb / 4;                            // estufa y lavaplatos: a lo largo del tramo, según las salidas reales de gas y agua
+    if (nev) caja(g, M.electro, nw, nw > .8 ? 1.85 : 1.8, nf, ns * (L / 2 - nw / 2), 0, (nf - .62) / 2, .02);
     caja(g, M.negro, lb, .08, .52, xb, 0, -.02, 0); caja(g, M.gabinete, lb, .8, .58, xb, .08, 0, Math.min(E.redondeo, .02));
     caja(g, M.meson, lb, .04, .62, xb, .88, 0, .01);
     const n = Math.max(2, Math.round(lb / .6)); for (let i = 0; i < n; i++) caja(g, M.metal, .14, .016, .02, xb - lb / 2 + (i + .5) * lb / n, .74, .3, .004);
-    if (o.estufa !== false) { caja(g, M.negro, .58, .012, .5, xb - lb / 4, .92, 0, .004); for (const [a, b] of [[-.14, -.11], [.14, -.11], [-.14, .11], [.14, .11]]) cil(g, M.electro, .07, .07, .006, xb - lb / 4 + a, .932, b, 20); }
-    if (o.lavaplatos !== false) { caja(g, M.electro, .5, .012, .4, xb + lb / 4, .92, 0, .004); cil(g, M.electro, .012, .012, .25, xb + lb / 4, .92, -.22, 8); }
+    if (o.estufa !== false) { caja(g, M.negro, .58, .012, .5, xe, .92, 0, .004); for (const [a, b] of [[-.14, -.11], [.14, -.11], [-.14, .11], [.14, .11]]) cil(g, M.electro, .07, .07, .006, xe + a, .932, b, 20); }
+    if (o.lavaplatos !== false) { caja(g, M.electro, .5, .012, .4, xl, .92, 0, .004); if (o.grifo !== false) cil(g, M.electro, .012, .012, .25, xl, .92, -.22, 8); }
     const ha = o.altosTecho ? Math.max(.7, (PLAN.alturaMuro || 2.4) - 1.45 - .004) : .7;     // altosTecho: los altos suben hasta el cielo (alacena + maletero arriba)
     if (altos) { caja(g, M.gabinete, lb, ha, .34, xb, 1.45, -.13, Math.min(E.redondeo, .02)); for (let i = 0; i < n; i++) caja(g, M.metal, .14, .016, .02, xb - lb / 2 + (i + .5) * lb / n, 1.5, .045, .004);
       if (ha > .75) caja(g, M.negro, lb, .004, .004, xb, 1.45 + .7, .042, 0); }                       // junta entre la alacena y el maletero
@@ -585,9 +576,10 @@ const MUEBLES = {
   chaise(g, o) { const w = o.ancho ?? .95, d = o.fondo ?? .67;          // extensión del sofá en L: se pega al frente del sofá
     caja(g, M.tela, w, .34, d, 0, .08, 0); caja(g, M.tela2, w - .06, .13, d - .04, 0, .42, 0);
     return { ancho: w, fondo: d, alto: .55 }; },
-  isla(g, o) { const w = o.ancho ?? .85, L = o.fondo ?? 1.5;            // isla de cocina con lavaplatos; barra hacia +x
-    caja(g, M.negro, w - .1, .08, L - .06, -.03, 0, 0, 0); caja(g, M.gabinete, w - .1, .8, L, -.05, .08, 0, Math.min(E.redondeo, .02)); caja(g, M.meson, w + .1, .04, L + .04, 0, .88, 0, .01);
-    caja(g, M.electro, .4, .012, .5, -.12, .92, 0, .004); cil(g, M.electro, .012, .012, .25, -.34, .92, 0, 8);
+  isla(g, o) { const w = o.ancho ?? .85, L = o.fondo ?? 1.5, vu = o.vuelo ?? .1, cu = w + .08 - vu, cx = -(w + .1) / 2 + .02 + cu / 2;   // vuelo = lo que sale el mesón sobre los butacos
+              // isla de cocina con lavaplatos; barra hacia +x
+    caja(g, M.negro, cu, .08, L - .06, cx + .02, 0, 0, 0); caja(g, M.gabinete, cu, .8, L, cx, .08, 0, Math.min(E.redondeo, .02)); caja(g, M.meson, w + .1, .04, L + .04, 0, .88, 0, .01);
+    if (o.poceta !== false) { caja(g, M.electro, .4, .012, .5, -.12, .92, 0, .004); cil(g, M.electro, .012, .012, .25, -.34, .92, 0, 8); }   // poceta:false = isla sola, sin lavaplatos
     return { ancho: w, fondo: L, alto: .92 }; },
   butaco(g) {
     cil(g, M.madera, .17, .17, .04, 0, .63, 0); for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) caja(g, M.metal, .025, .63, .025, a * .12, 0, b * .12, .004); caja(g, M.tela2, .3, .22, .03, 0, .68, -.15, .012);
@@ -789,12 +781,30 @@ function botonTelon() {
   b.style.display = d ? '' : 'none'; b.textContent = telon.meta ? 'Subir pantalla' : 'Bajar pantalla'; b.classList.toggle('activo', !telon.meta);
 }
 $('bTelon').onclick = () => { telon.meta = telon.meta ? 0 : 1; botonTelon(); };
+/* Reflejos: el acero y los espejos reflejan su propio ambiente (una foto de 360° tomada en el centro de cada uno, una sola vez).
+   Con el entorno genérico la nevera de acero y los espejos se veían negros. */
+function reflejos(g) {
+  if (g.userData.reflejos) return; g.userData.reflejos = true;
+  const porAmb = {}; g.updateMatrixWorld(true);
+  g.traverse(o => { if (!o.isMesh || !o.material || !(o.material.metalness > 0.5)) return;
+    const c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()), a = ambienteEn(c.x, c.z); if (a) (porAmb[a.id] ??= { a, mallas: [] }).mallas.push(o); });
+  const pm = new THREE.PMREMGenerator(renderer), techo = cielos.visible; cielos.visible = true;
+  try {
+    for (const { a, mallas } of Object.values(porAmb)) {
+      const rt = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType }), cam = new THREE.CubeCamera(0.05, 60, rt);
+      cam.position.set(a.x + a.ancho / 2, 1.35, a.z + a.fondo / 2); cam.update(renderer, scene);
+      const env = pm.fromCubemap(rt.texture).texture, copias = new Map(); rt.dispose();
+      for (const o of mallas) { let m = copias.get(o.material); if (!m) { m = o.material.clone(); m.envMap = env; m.envMapIntensity = 1.15; copias.set(o.material, m); } o.material = m; }
+    }
+  } catch (e) { console.warn('Sin reflejos:', e); }
+  cielos.visible = techo; pm.dispose();
+}
 function usarReal(k) {
   const b = $('bReal'); if (!PLAN.real) return;
   b.style.display = ''; $('bPaleta').style.display = $('bMuebles').style.display = ''; b.classList.toggle('activo', real.on); real.actual = null; seleccionar(null); botonTelon();
   if (!real.on) { b.textContent = 'Interiorismo'; return; }
   b.textContent = 'Interiorismo…';
-  cargarReal(k).then(g => { if (real.on && E === ESTILOS[k]) { real.actual = g; aplicarPaleta(); aplicarMuebles(); renderer.shadowMap.needsUpdate = true; } b.textContent = 'Interiorismo'; pintarPaneles(); botonTelon(); })
+  cargarReal(k).then(g => { if (real.on && E === ESTILOS[k]) { real.actual = g; reflejos(g); aplicarPaleta(); aplicarMuebles(); renderer.shadowMap.needsUpdate = true; } b.textContent = 'Interiorismo'; pintarPaneles(); botonTelon(); })
                .catch(e => { console.warn('No cargó el interiorismo real:', e); real.on = false; b.classList.remove('activo'); b.textContent = 'Interiorismo'; });
 }
 scene.onBeforeRender = () => {                                 // cada cuadro: o la maqueta, o el modelo real de la gama activa
@@ -826,10 +836,11 @@ const NOMBRES = { sofa: 'Sofá', chaise: 'Chaise', poltrona: 'Poltrona', mesaCen
   sillaExterior: 'Silla de balcón', closet: 'Clóset', cocina: 'Mueble de cocina', isla: 'Isla', lavamanos: 'Lavamanos', sanitario: 'Sanitario', ducha: 'Ducha', lavadora: 'Lavadora', mesaTV: 'Mueble de TV', estante: 'Estantería', tv: 'Televisor', cuadro: 'Cuadro',
   reloj: 'Reloj', modelo: 'Decoración', impresora3d: 'Impresora 3D', hidroponico: 'Vivero hidropónico', telescopio: 'Telescopio', repisas_figuras: 'Repisas con figuras', figura: 'Figuras', espejo: 'Espejo', consolas: 'Consolas', adorno: 'Adorno', listones: 'Panel de listones', foseado: 'Cenefa de luz', colgantes: 'Lámparas colgantes', led: 'Luz LED',
   riel_spots: 'Riel de spots', proyector: 'Videobeam', pantalla_proy: 'Pantalla de proyección', parlante: 'Parlante', zocalo_luz: 'Zócalo de luz', panel_piedra: 'Panel de piedra', toallero: 'Toallero',
-  tendedero: 'Tendedero', gabinete_alto: 'Clóset de aseo', gabinete_bajo: 'Mueble bajo de guardado', meson_lavado: 'Mesón de lavado', columna: 'Columna', repisas_led: 'Repisas con luz', aire: 'Aire acondicionado',
-  nichos: 'Nichos', sofa_abatible: 'Sofá con cama abatible', condensadora: 'Condensadora del aire', cubre_cond: 'Miniclóset de listones', sofa_curvo: 'Sofá curvo', silla_tapizada: 'Silla tapizada' };
-const leerLS = k => { try { return JSON.parse(localStorage.getItem(k + ':' + PLAN.nombre) || '{}'); } catch { return {}; } };
-const guardarLS = (k, v) => { try { localStorage.setItem(k + ':' + PLAN.nombre, JSON.stringify(v)); } catch {} };
+  tendedero: 'Tendedero', gabinete_alto: 'Clóset de aseo', gabinete_bajo: 'Mueble bajo de guardado', meson_lavado: 'Mesón de lavado', columna: 'Columna', puff_yute: 'Puf', repisas_led: 'Repisas con luz', aire: 'Aire acondicionado',
+  nichos: 'Nichos', sofa_abatible: 'Sofá con cama abatible', condensadora: 'Condensadora del aire', cubre_cond: 'Miniclóset de listones', sofa_curvo: 'Sofá curvo', silla_tapizada: 'Silla tapizada', silla_avner: 'Silla de comedor', colgante_barra: 'Lámpara de la isla', linea_techo: 'Línea de luz del techo', linea_ambiente: 'Luz de ambiente', listones_luz: 'Listones con luz', tv_pared: 'Televisor', consola_flotante: 'Mueble flotante', toallero_cromo: 'Toallero', espejo_led: 'Espejo con luz', muro_mat: 'Muro de acento', muro_pintado: 'Muro de acento', gabinetes_altos: 'Gabinetes altos', paneles_lisos: 'Paneles del cabecero', mueble_impresora: 'Mueble de la impresora', manija: 'Manija de la puerta' };
+const claveLS = k => k + ':' + PLAN.nombre + (PLAN.version ? ':' + PLAN.version : '');      // PLAN.version + PLAN.gamaNueva: al rehacer el diseño de una gama, los cambios viejos de esa gama no se aplican sobre los muebles nuevos
+const leerLS = k => { try { const n = localStorage.getItem(claveLS(k)); if (n) return JSON.parse(n); const v = JSON.parse(localStorage.getItem(k + ':' + PLAN.nombre) || '{}'); if (PLAN.version) delete v[PLAN.gamaNueva]; return v; } catch { return {}; } };
+const guardarLS = (k, v) => { try { localStorage.setItem(claveLS(k), JSON.stringify(v)); } catch {} };
 const estado = { paleta: leerLS('paleta'), muebles: leerLS('muebles'), sel: null, caja: null, editar: false, arrastre: null };
 const claveE = () => Object.keys(ESTILOS).find(k => ESTILOS[k] === E);
 const EJEY = new THREE.Vector3(0, 1, 0);
@@ -930,7 +941,7 @@ const OPCION = Object.fromEntries(OPCIONES.map(([k, c, n, f]) => [k, { c, n, f }
 const GRUPOS_OPC = { comedor: 'Comedores', sala: 'Sofás y poltronas', centro: 'Mesas de centro', cama: 'Camas', escritorio: 'Escritorios', guardado: 'Muebles de guardado', luz: 'Lámparas', deco: 'Decoración', balcon: 'Balcón' };
 const GRUPO_DE = [[/comedor|silla_tap|mesa_redonda/i, 'comedor'], [/sofa|poltrona|chaise/i, 'sala'], [/mesaCentro|nido/i, 'centro'], [/^cama/i, 'cama'], [/escritorio/i, 'escritorio'],
   [/aparador|mesaTV|estante|gabinete|zapatero|cubre_cond/i, 'guardado'], [/lampara/i, 'luz'], [/planta|modelo|adorno|butaco|figura/i, 'deco'], [/Exterior/i, 'balcon']];
-const FIJOS = /^(cocina|isla|lavamanos|sanitario|ducha|closet|panel_piedra|listones|riel_spots|zocalo_luz|aire|condensadora|columna|meson_lavado|nichos|foseado|led|proyector|pantalla_proy|tendedero|toallero|espejo|cuadro|tv|lavadora|colgantes|lamparaColgante|repisas_led|repisas_figuras|consolas|tapete)$/;
+const FIJOS = /^(cocina|isla|lavamanos|sanitario|ducha|closet|panel_piedra|listones|riel_spots|zocalo_luz|aire|condensadora|columna|meson_lavado|nichos|foseado|led|proyector|pantalla_proy|tendedero|toallero|espejo|cuadro|tv|lavadora|colgantes|lamparaColgante|repisas_led|repisas_figuras|consolas|tapete|colgante_barra|linea_techo|linea_ambiente|listones_luz|tv_pared|consola_flotante|toallero_cromo|espejo_led|muro_mat|muro_pintado|gabinetes_altos|paneles_lisos|mueble_impresora|manija|silla_avner)$/;
 const grupoDe = m => m.nuevo ? OPCION[m.tipo]?.c : GRUPO_DE.find(([r]) => r.test(m.tipo))?.[1];
 const nombreDe = m => m.nuevo ? (OPCION[m.tipo]?.n || m.tipo) : (NOMBRES[m.tipo] || m.tipo);
 function agregarNuevo(g, n) {
@@ -949,15 +960,16 @@ function posDe(m) {                                            // dónde quedó 
   const a = m.d.rot, vx = o.x - m.c0.x, vz = o.z - m.c0.z;
   return { x: m.c0.x + m.d.dx + vx * Math.cos(a) + vz * Math.sin(a), z: m.c0.z + m.d.dz - vx * Math.sin(a) + vz * Math.cos(a), rot: o.rot + a * 180 / Math.PI };
 }
+const juegoDe = (ms, id) => /mesaComedor/.test(id || '') ? ms.filter(q => q.tipo === 'silla_avner') : [];      // las sillas sueltas se van y vuelven con su mesa: los comedores de reemplazo traen las suyas
 function cambiarMueble(m, op) {
   const g = real.actual, p = posDe(m), ms = g.userData.muebles, reemplaza = m.nuevo ? m.nuevo.reemplaza : m.id;
-  if (m.nuevo) { g.remove(m.o); liberar(m.o); ms.splice(ms.indexOf(m), 1); } else { m.d.oculto = true; ponerMueble(m); }
+  if (m.nuevo) { g.remove(m.o); liberar(m.o); ms.splice(ms.indexOf(m), 1); } else for (const q of [m, ...juegoDe(ms, m.id)]) { q.d.oculto = true; ponerMueble(q); }
   const n = { op, x: Math.round(p.x * 1000) / 1000, z: Math.round(p.z * 1000) / 1000, rot: Math.round(p.rot), reemplaza };
   const nm = agregarNuevo(g, n); guardarMuebles(); seleccionar(nm);
 }
 function quitarNuevo(m) {                                      // quita el que se puso y vuelve a mostrar el original
   const g = real.actual, ms = g.userData.muebles; g.remove(m.o); liberar(m.o); ms.splice(ms.indexOf(m), 1);
-  const o = ms.find(q => q.id === m.nuevo.reemplaza); if (o) { o.d.oculto = false; ponerMueble(o); }
+  const o = ms.find(q => q.id === m.nuevo.reemplaza); if (o) for (const q of [o, ...juegoDe(ms, o.id)]) { q.d.oculto = false; ponerMueble(q); }
   guardarMuebles(); seleccionar(o || null);
 }
 function opcionesHTML(m) {
